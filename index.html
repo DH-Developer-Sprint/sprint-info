@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint — Official Information Center</title>
+  <style>
+    :root {
+      --bg-dark: #030712;
+      --blue-glow: #38bdf8;
+      --blue-deep: #1d4ed8;
+      --blue-neon: #2563eb;
+      --card-bg: rgba(7, 15, 36, 0.78);
+      --border-glass: rgba(56, 189, 248, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      /* 16:9 Desktop CSS Crystalline Backdrop */
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(29, 78, 216, 0.35), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.25), transparent 45%),
+        linear-gradient(135deg, #020617 0%, #0a1938 48%, #020617 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      overflow-x: hidden;
+    }
+
+    /* 9:16 Mobile / Portrait Background */
+    @media (max-width: 768px) and (orientation: portrait) {
+      body {
+        background-image:
+          linear-gradient(rgba(2, 6, 23, 0.45), rgba(2, 6, 23, 0.65)),
+          url('bg-mobile.jpg');
+        background-size: cover;
+        background-position: center top;
+        background-attachment: fixed;
+      }
+    }
+
+    /* ===== SPLASH / LOADING SCREEN ===== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-frame {
+      position: relative;
+      width: min(86vw, 340px);
+      aspect-ratio: 9 / 16;
+      max-height: 74vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.55), 0 0 65px rgba(29, 78, 216, 0.45);
+      animation: outerGlowPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    .splash-frame::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 20px;
+      background: conic-gradient(from 0deg, transparent, #38bdf8, #2563eb, #93c5fd, transparent);
+      animation: spinBorder 2.4s linear infinite;
+      z-index: 0;
+    }
+
+    .splash-inner {
+      position: relative;
+      z-index: 1;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      border-radius: 15px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .splash-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .loading-text {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      animation: textBlink 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes outerGlowPulse {
+      from {
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), 0 0 40px rgba(29, 78, 216, 0.35);
+      }
+      to {
+        box-shadow: 0 0 36px rgba(56, 189, 248, 0.9), 0 0 80px rgba(37, 99, 235, 0.75);
+      }
+    }
+
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes textBlink {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 1.05rem;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue-glow);
+      box-shadow: 0 0 12px var(--blue-glow);
+    }
+
+    .header-tag {
+      font-size: 0.75rem;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* ===== GARENA-STYLE CAROUSEL ===== */
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55), 0 0 24px rgba(37, 99, 235, 0.25);
+      background: #020617;
+      margin-bottom: 18px;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(2, 6, 23, 0.65);
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      border: none;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--blue-glow);
+      box-shadow: 0 0 10px var(--blue-glow);
+    }
+
+    /* ===== INTRO & QUICK LINKS ===== */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 16px;
+    }
+
+    .intro h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .intro p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #fff;
+      border: 1px solid var(--border-glass);
+      background: rgba(15, 23, 42, 0.85);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-glow);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-yt { background: linear-gradient(135deg, #991b1b, #dc2626); border-color: rgba(248, 113, 113, 0.5); }
+    .btn-wa { background: linear-gradient(135deg, #166534, #16a34a); border-color: rgba(74, 222, 128, 0.5); }
+    .btn-mail { background: linear-gradient(135deg, #1e3a8a, #2563eb); border-color: rgba(96, 165, 250, 0.5); }
+
+    /* ===== STATUS CARDS ===== */
+    .section-title {
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .status-item {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .status-item h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .status-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ===== EXPANDABLE FAQ & POLICIES ===== */
+    details {
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    details:last-child { margin-bottom: 0; }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--blue-glow);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ENTRY SPLASH SCREEN (Plays every visit) ===== -->
+  <div id="splash-screen">
+    <div class="splash-frame">
+      <div class="splash-inner">
+        <img src="splash.jpg" alt="Sprint Loading" />
+      </div>
+    </div>
+    <div class="loading-text">Loading Sprint...</div>
+  </div>
+
+  <div class="container">
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        SPRINT
+      </div>
+      <span class="header-tag">Official Info Center</span>
+    </header>
+
+    <!-- ===== GARENA-STYLE 5-BANNER LOOP ===== -->
+    <div class="carousel-wrapper" id="carousel">
+      <button class="carousel-btn prev" id="prevBtn" aria-label="Previous">&#8249;</button>
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide"><img src="banner1.jpg" alt="Sprint Official Information Center" /></div>
+        <div class="carousel-slide"><img src="banner2.webp" alt="Visit Us Regularly - Email" /></div>
+        <div class="carousel-slide"><img src="banner3.webp" alt="Contact Us on WhatsApp" /></div>
+        <div class="carousel-slide"><img src="banner4.webp" alt="Subscribe on YouTube" /></div>
+        <div class="carousel-slide"><img src="banner5.webp" alt="Discover More Games" /></div>
+      </div>
+      <button class="carousel-btn next" id="nextBtn" aria-label="Next">&#8250;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <!-- ===== INTRO & OFFICIAL LINKS ===== -->
+    <section class="card intro">
+      <h1>Welcome to Sprint Official Information Center</h1>
+      <p>
+        Sprint is an upcoming game project. This is the only official hub for development updates, announcements, support contacts, and future links to the Game Hub and Top-Up Center.
+      </p>
+      <div class="links-grid">
+        <a class="btn-link btn-yt" href="https://www.youtube.com/@Sprint.YT.Channel" target="_blank" rel="noopener">
+          ▶ Sprint YT
+        </a>
+        <a class="btn-link btn-wa" href="https://wa.me/94702548886" target="_blank" rel="noopener">
+          💬 WhatsApp Support
+        </a>
+        <a class="btn-link btn-mail" href="mailto:WWWSprintDeveloper@gmail.com">
+          ✉ Email Developer
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== PROJECT STATUS ===== -->
+    <section class="card">
+      <h2 class="section-title">Project Status</h2>
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-badge">In Development</span>
+          <h3>Sprint Game</h3>
+          <p>Core gameplay, previews, and updates are being built. Announcements are shared here and on Sprint YT first.</p>
+        </div>
+        <div class="status-item">
+          <span class="status-badge">Coming Soon</span>
+          <h3>Official Game Hub</h3>
+          <p>The dedicated Sprint Game Hub website will launch next to showcase builds, guides, and player updates.</p>
+        </div>
+        <div class="status-item">
+          <span class="status-badge">Not Live Yet</span>
+          <h3>Official Top-Up Center</h3>
+          <p>No payments are active yet. Avoid any third-party sites claiming to sell Sprint items or top-ups.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="card">
+      <h2 class="section-title">FAQ & Help</h2>
+      <details>
+        <summary>Is Sprint released yet?</summary>
+        <p>No. Sprint is currently in development. Development updates, sneak peeks, and release announcements will always be posted here and on the official Sprint YT channel first.</p>
+      </details>
+      <details>
+        <summary>Where can I buy Sprint top-ups?</summary>
+        <p>Nowhere yet. Our Official Top-Up Center is not live yet. Only trust links announced directly on this page once payments launch.</p>
+      </details>
+      <details>
+        <summary>How do I report bugs or fake links?</summary>
+        <p>Send a message with a screenshot on WhatsApp (+94 702548886) or email WWWSprintDeveloper@gmail.com.</p>
+      </details>
+    </section>
+
+    <!-- ===== LEGAL & POLICIES ===== -->
+    <section class="card">
+      <h2 class="section-title">Policies & Legal</h2>
+      <details>
+        <summary>Privacy Policy</summary>
+        <p>This Information Center does not process payments or require account login. We only receive information you voluntarily send via email or WhatsApp for support. Standard hosting logs from GitHub Pages may apply.</p>
+      </details>
+      <details>
+        <summary>Terms of Service</summary>
+        <p>All Sprint branding, artwork, and announcements belong to Sprint. Cheating, impersonating official Sprint support, or sharing fake download/top-up links is prohibited. Future virtual items carry no real-world cash value.</p>
+      </details>
+      <details>
+        <summary>Support & Refund Policy</summary>
+        <p>No real-money purchases are processed on this site. When the Official Top-Up Center launches, clear refund and payment-support rules will be published before any live transactions are enabled.</p>
+      </details>
+    </section>
+
+    <footer>
+      © 2026 Sprint — Official Information Center
+    </footer>
+  </div>
+
+  <script>
+    // 1. Splash screen fade-out on every visit
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('splash-screen');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+      }, 2400);
+    });
+
+    // 2. Looping Carousel (Garena-style left-to-right auto-slide)
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const totalSlides = track.children.length;
+    let currentIndex = 0;
+    let autoSlide;
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+    }
+
+    function goToSlide(index) {
+      currentIndex = (index + totalSlides) % totalSlides;
+      updateCarousel();
+      restartAutoSlide();
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+    function startAutoSlide() {
+      autoSlide = setInterval(() => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+      }, 3800);
+    }
+
+    function restartAutoSlide() {
+      clearInterval(autoSlide);
+      startAutoSlide();
+    }
+
+    startAutoSlide();
+  </script>
+</body>
+</html>
