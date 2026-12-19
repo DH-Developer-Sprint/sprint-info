@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+ <link rel="manifest" href="manifest.json" /> 
+ <link rel="icon" type="image/jpeg" href="logo.jpg" /> 
 <link rel="apple-touch-icon" href="logo.jpg" />
-  <img src="logo.jpg" alt="Sprint Logo" class="brand-logo" />
 <meta name="theme-color" content="#020617" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -414,10 +414,16 @@
       color: var(--text-muted);
       padding-top: 12px;
     }
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+}    
   </style>
 </head>
 <body>
-
+<img src="logo.jpg" alt="Sprint Logo" class="brand-logo" />
   <!-- ===== ENTRY SPLASH SCREEN (Plays every visit) ===== -->
   <div id="splash-screen">
     <div class="splash-frame">
@@ -586,7 +592,7 @@
       clearInterval(autoSlide);
       startAutoSlide();
     }
-
+navigator.serviceWorker.register('sw.js');
     startAutoSlide();
   </script>
 </body>
