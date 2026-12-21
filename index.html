@@ -23,7 +23,9 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #102b57, var(--bg));
+      background:
+        linear-gradient(180deg, rgba(5, 15, 33, 0.78), rgba(5, 15, 33, 0.90)),
+        url("bg-mobile.jpg") center / cover scroll no-repeat;
       color: var(--text);
       min-height: 100vh;
     }
@@ -271,22 +273,20 @@
     h2 { margin: 0 0 10px; }
     .muted { color: var(--muted); font-size: 14px; line-height: 1.55; }
 
-    /* Photo Banners (no text, no arrows, adaptive 16:9 / 9:16) */
+    /* Photo Banners (full banner visible on all screens including 9:16, no arrows) */
     .banner-stage {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: auto;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg);
     }
-    @media (orientation: portrait) {
-      .banner-stage { aspect-ratio: 9 / 16; max-height: 68vh; }
-    }
     .banner-stage img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: 75vh;
+      object-fit: contain;
       display: block;
     }
     .dots {
