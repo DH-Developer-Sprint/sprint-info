@@ -273,38 +273,42 @@
     h2 { margin: 0 0 10px; }
     .muted { color: var(--muted); font-size: 14px; line-height: 1.55; }
 
-    /* Photo Banners (full banner visible on all screens including 9:16, no arrows) */
+    /* Photo Banners: continuous right-to-left slide (no arrows, full banner visible) */
     .banner-stage {
       width: 100%;
-      height: auto;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--bg);
     }
-    .banner-stage img {
+    .banner-track {
+      display: flex;
+      width: max-content;
+      animation: slideRightToLeft 22s linear infinite;
+    }
+    .banner-track:hover {
+      animation-play-state: paused;
+    }
+    .banner-slide {
+      flex: 0 0 auto;
+      width: min(740px, calc(100vw - 62px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .banner-slide img {
       width: 100%;
       height: auto;
       max-height: 75vh;
       object-fit: contain;
       display: block;
+      border-radius: 8px;
     }
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 10px;
+    @keyframes slideRightToLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      padding: 0;
-    }
-    .dot.active { width: 22px; background: var(--cyan); }
 
     /* Notice Board with thicker solid border */
     .notice-solid {
@@ -365,27 +369,27 @@
         </div>
       </div>
       <nav class="nav-icons" aria-label="Primary">
-        <!-- Info (i mark) -->
-        <a class="circle-btn active" href="index.html" title="Information Center" aria-label="Information Center">
+        <!-- 1: Info (i mark) -->
+        <a class="circle-btn active" href="https://dh-developer-sprint.github.io/sprint-info/index.html" title="Information Center" aria-label="Information Center">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <circle cx="12" cy="12" r="10"/><line x1="12" y1="10" x2="12" y2="16"/><circle cx="12" cy="7" r="1" fill="currentColor"/>
           </svg>
         </a>
-        <!-- Game Hub (control board) -->
-        <a class="circle-btn" href="game-hub.html" title="Game Hub" aria-label="Game Hub">
+        <!-- 2: Game Hub (controller icon) -->
+        <a class="circle-btn" href="https://dh-developer-sprint.github.io/Sprint-game-hub/" title="Game Hub" aria-label="Game Hub">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="6" width="20" height="12" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r="1.2" fill="currentColor"/><circle cx="18.5" cy="13" r="1.2" fill="currentColor"/>
           </svg>
         </a>
-        <!-- Top-Up (blue gem) -->
-        <a class="circle-btn" href="topup.html" title="Top-Up Center" aria-label="Top-Up Center">
+        <!-- 3: Top-Up (blue gem icon) -->
+        <a class="circle-btn" href="https://dh-developer-sprint.github.io/Topup-Center/" title="Top-Up Center" aria-label="Top-Up Center">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8" stroke="#007bff" stroke-width="1.5">
             <polygon points="6,3 18,3 22,9 12,21 2,9"/>
           </svg>
         </a>
-        <!-- Sell (word Sell in a circle) -->
-        <a class="circle-btn" href="account-selling.html" title="Account Selling">Sell</a>
-        <!-- Sidebar toggle -->
+        <!-- 4: Sell (word Sell in a circle) -->
+        <a class="circle-btn" href="https://dh-developer-sprint.github.io/account-selling/" title="Account Selling">Sell</a>
+        <!-- 5: Sidebar toggle -->
         <button id="openDrawer" class="circle-btn" type="button" title="Menu" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
@@ -408,7 +412,7 @@
     <a href="https://www.youtube.com/@Sprint.YT.Channel" target="_blank" rel="noopener">Official YouTube Channel</a>
 
     <div class="drawer-group">FAQ</div>
-    <button class="item" type="button" onclick="showDrawerText('FAQ', '• When will Game Hub & Top-Up go live? After development completes.\n• Does Sprint ask for passwords? Never.\n• Are account transfers guaranteed? No, third-party terms apply.')">Frequently Asked Questions</button>
+    <button class="item" type="button" onclick="showDrawerText('FAQ', '• What is Sprint? An independent gaming brand founded by L.H.D Heshan, bringing together information, game hubs, top-up tools, and community links.\n\n• When will Game Hub, Top-Up, and Account Selling be fully live? Some sections are still in development. Check the Notice Board and official updates for release dates.\n\n• Do you ever ask for passwords or OTPs? No. Sprint will never ask for your account password, login codes, or full Google account takeover permissions.\n\n• How do top-ups work? Enter your details on the official Top-Up page when active, choose your package, and follow only verified Sprint payment steps.\n\n• Are account transfers or sales guaranteed? No. Buying, selling, or transferring accounts carries third-party risks and may violate game terms.\n\n• How can I reach official support? Use the WhatsApp link (+94 702548886), email (WWWSprintDeveloper@gmail.com), or the official YouTube channel (@Sprint.YT.Channel) listed on the page.')">Frequently Asked Questions</button>
 
     <div class="drawer-group">Others</div>
     <button class="item" type="button" onclick="showDrawerText('Privacy & Policy', 'Anti-Hacking: We never request passwords or OTPs; exploitation or hacking attempts are blocked.\n\nAccount Transfers: Buying, selling, or transferring accounts carries third-party risk and may violate game rules.\n\nGoogle Authorization: We never request full Google account takeovers or unnecessary permissions.\n\nContact: WWWSprintDeveloper@gmail.com')">Privacy &amp; Policy</button>
@@ -418,12 +422,22 @@
   </aside>
 
   <main>
-    <!-- Photo-only Banners (fast rotation, no arrows) -->
+    <!-- Photo-only Banners (continuous right-to-left movement, no arrows) -->
     <section class="card">
       <div class="banner-stage">
-        <img id="bannerImg" src="banner1.jpg" alt="Sprint Banner" />
+        <div class="banner-track" id="bannerTrack">
+          <div class="banner-slide"><img src="banner1.jpg" alt="Sprint Banner 1" /></div>
+          <div class="banner-slide"><img src="banner2.webp" alt="Sprint Banner 2" /></div>
+          <div class="banner-slide"><img src="banner3.webp" alt="Sprint Banner 3" /></div>
+          <div class="banner-slide"><img src="banner4.webp" alt="Sprint Banner 4" /></div>
+          <div class="banner-slide"><img src="banner5.webp" alt="Sprint Banner 5" /></div>
+          <div class="banner-slide"><img src="banner1.jpg" alt="Sprint Banner 1" /></div>
+          <div class="banner-slide"><img src="banner2.webp" alt="Sprint Banner 2" /></div>
+          <div class="banner-slide"><img src="banner3.webp" alt="Sprint Banner 3" /></div>
+          <div class="banner-slide"><img src="banner4.webp" alt="Sprint Banner 4" /></div>
+          <div class="banner-slide"><img src="banner5.webp" alt="Sprint Banner 5" /></div>
+        </div>
       </div>
-      <div id="bannerDots" class="dots"></div>
     </section>
 
     <!-- Notice Board -->
@@ -502,33 +516,6 @@
       panel.innerHTML = `<strong>${title}</strong>\n${body}`;
       panel.classList.add("open");
     };
-
-    // Photo banners (faster interval, no arrows)
-    const slides = [
-      "banner1.jpg",
-      "banner2.webp",
-      "banner3.webp",
-      "banner4.webp",
-      "banner5.webp"
-    ];
-    let idx = 0;
-    const bannerImg = document.getElementById("bannerImg");
-    const dotsEl = document.getElementById("bannerDots");
-    function renderSlide() {
-      bannerImg.src = slides[idx];
-      [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === idx));
-    }
-    slides.forEach((_, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "dot" + (i === 0 ? " active" : "");
-      btn.onclick = () => { idx = i; renderSlide(); };
-      dotsEl.appendChild(btn);
-    });
-    setInterval(() => {
-      idx = (idx + 1) % slides.length;
-      renderSlide();
-    }, 2400);
   </script>
 </body>
 </html>
